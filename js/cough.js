@@ -14,9 +14,9 @@ export async function startCough(section) {
   const loudest = bands.map((band) => Math.max(...band) / 99);
 
   const words = section.querySelector('.cough-words');
-  // On a phone the words would leave the drawing no room, so they go above it.
+  // On a phone, upright or sideways, the words would leave the drawing no room, so they go above it.
   const track = section.querySelector('.cough-track');
-  const phone = matchMedia('(max-width: 760px)');
+  const phone = matchMedia('(max-width: 760px), (max-height: 540px)');
   const text = [...words.children].slice(0, 2);
   const head = document.createElement('div');
   head.className = 'cough-head';

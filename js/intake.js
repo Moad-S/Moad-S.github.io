@@ -106,6 +106,8 @@ export function startIntake(section) {
 
   /** Moves a copy of the marked words from the chat into the record. */
   function fly(mark, target) {
+    // On a phone the record is under the chat, out of sight, so there is nowhere to fly to.
+    if (record.getBoundingClientRect().top >= chat.getBoundingClientRect().bottom) return pause(420);
     const from = mark.getBoundingClientRect();
     const to = target.getBoundingClientRect();
     const copy = document.createElement('span');

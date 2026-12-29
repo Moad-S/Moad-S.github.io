@@ -55,5 +55,5 @@ The three clips, the samoyed, beagle and corgi photos, and the cough sound are g
 
 ## Licences
 
-Handjet, Atkinson Hyperlegible Next and Readex Pro (Arabic): SIL Open Font License (`assets/fonts`). ONNX Runtime Web and Lenis: MIT.
+Handjet, Atkinson Hyperlegible Next and Readex Pro (Arabic): SIL Open Font License (`assets/fonts`). The Arabic part of Handjet has its joining rules listed under Arabic too, because iPhones and Macs leave the letters apart without that. ONNX Runtime Web and Lenis: MIT.
 YOLOv5, which the dog model was trained with, is by Ultralytics; that repository's copy is under GPL-3.0.

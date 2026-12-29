@@ -184,9 +184,10 @@
 .intake-languages button:hover { background: var(--saffron); }
 .intake-languages button[aria-pressed="true"] { background: var(--cobalt); color: var(--milk); }
 .intake-chat { display: grid; gap: 12px; padding: 26px 0 20px; font-size: 1.1875rem; }
-.intake-chat li { --s: 5px; max-width: 82%; padding: 14px 22px; background: var(--milk); line-height: 1.4; transition: opacity 0.4s, transform 0.4s; justify-self: start; }
+.intake-chat li { --s: 5px; max-width: 82%; padding: 14px 22px; background: var(--milk); line-height: 1.4; transition: opacity 0.4s, color 0.4s; justify-self: start; }
 .intake-chat .patient { justify-self: end; background: var(--cobalt); color: var(--milk); }
-.intake-chat .is-waiting { opacity: 0; transform: translateY(12px); }
+/* Messages still to come show as empty bubbles, so the chat never looks blank. */
+.intake-chat .is-waiting { opacity: 0.4; color: transparent; }
 .intake-chat mark { background: none; color: inherit; transition: background-color 0.4s, color 0.4s; }
 .intake-chat mark.is-taken { background: var(--saffron); color: var(--night); box-shadow: 0 0 0 3px var(--saffron); }
 .intake-record { display: flex; flex-direction: column; padding: 14px 0 0; background: var(--night); color: var(--milk); }
@@ -239,7 +240,7 @@
 :root:lang(ar) .chart { line-height: 1; padding-block: 0.16em 0.24em; }
 :root:lang(ar) .wheel-cards span { line-height: 1.15; }
 :root:lang(ar) #dog-breed { line-height: 1.05; }
-:root:lang(ar) .wall h1 { line-height: 0.74; }
+:root:lang(ar) .wall h1 { font-size: min(14.8cqw, 33svh); line-height: 0.74; }
 :root:lang(ar) .wall h1 .is-role { margin-top: -0.12em; font-size: 0.36em; line-height: 1.25; }
 
 /* Narrower windows ----------------------------------------------------------- */
@@ -247,6 +248,7 @@
 @media (max-width: 1000px), (max-aspect-ratio: 1/1) {
   .wall { grid-template-columns: 1fr; row-gap: 26px; }
   .wall h1 { font-size: calc((100cqw - 2 * var(--edge)) / 3.24); }
+  :root:lang(ar) .wall h1 { font-size: calc((100cqw - 2 * var(--edge)) / 3.85); }
   .room-shaft { width: calc(100% - 13vw); min-width: 0; }
   .room-words { grid-template-columns: 1fr; }
   .loom ol { grid-template-columns: repeat(4, 1fr); }
@@ -272,10 +274,6 @@
   .opening { min-height: 540px; }
   .room-walls { display: none; }
   .room-shaft { width: 100%; padding-inline: var(--edge); }
-  /* The words go first and the drawing gets the whole screen after them. */
-  .cough-head { padding: 56px var(--edge) 10px; }
-  .cough-head .lead { margin-top: 0.8em; }
-  .cough-track { height: 250vh; }
   /* Safari's address bar covers the foot of a full-height stage. */
   .retina-words, .chart { bottom: calc(var(--edge) + 100vh - 100svh); }
   .field-pause { top: 12px; inset-inline-end: 12px; }
@@ -300,6 +298,24 @@
   .rail span { display: none; }
   .tongues button { padding: 0 7px; font-size: 0.9375rem; }
 }
+@media (max-width: 760px), (max-height: 540px) {
+  /* The words go first and the drawing gets the whole screen after them. */
+  .cough-head { padding: 56px var(--edge) 10px; }
+  .cough-head .lead { margin-top: 0.8em; }
+  .cough-track { height: 250vh; }
+}
+/* A phone held sideways */
 @media (min-width: 761px) and (max-height: 540px) {
   .rail i { display: none; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .opening { min-height: 250px; }
+  .wall { grid-template-columns: auto minmax(0, 1fr); column-gap: 30px; padding-top: 18vh; padding-bottom: 18px; }
+  .wall h1 { font-size: min(14cqw, 32svh); }
+  :root:lang(ar) .wall h1 { font-size: min(12cqw, 30svh); }
+  .wall-words .lead { font-size: 1.125rem; }
+  .chart { font-size: min(6.4cqw, 15svh); }
+  .retina-words { padding: 20px 26px 22px; font-size: 1rem; }
+  .retina-words h2 { font-size: 3rem; }
+  .retina-words .giant { font-size: 6rem; }
 }

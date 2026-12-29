@@ -13,6 +13,7 @@ export default {
     'menu.coughs': 'Toux',
     'menu.work': 'Stages',
     'menu.email': 'E-mail',
+    'name': 'Moad Sati',
     'role': 'Ingénieur IA',
     'opening.words': 'Mes modèles regardent des {yeux}, des {chiffres} et des {chiens}, et écoutent la {toux}.',
     'write': 'M’écrire',

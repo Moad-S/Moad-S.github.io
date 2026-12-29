@@ -49,6 +49,8 @@ const labels = [...document.querySelectorAll('[data-t-label]')].map((element) =>
 const about = document.querySelector('meta[name="description"]');
 const englishAbout = about.content;
 
+const COVID = /(COVID-19|كوفيد-19)/;
+
 /** Keeps a comma or a full stop on the same line as the button before it. */
 function holdMarks(element) {
   for (const button of element.querySelectorAll('button')) {
@@ -59,6 +61,17 @@ function holdMarks(element) {
     button.before(held);
     held.append(button, after.data[0]);
     after.data = after.data.slice(1);
+  }
+  // Nor does COVID-19 break at its hyphen.
+  for (const text of [...element.childNodes]) {
+    if (text.nodeType !== Node.TEXT_NODE || !COVID.test(text.data)) continue;
+    text.replaceWith(...text.data.split(COVID).filter(Boolean).map((part) => {
+      if (!COVID.test(part)) return part;
+      const held = document.createElement('span');
+      held.className = 'held';
+      held.textContent = part;
+      return held;
+    }));
   }
 }
 parts.forEach(({ element }) => holdMarks(element));
