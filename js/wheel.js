@@ -22,15 +22,15 @@ export function startWheel(section) {
   const ruler = document.createElement('canvas').getContext('2d');
   let rings = [];
   let radius = 0;
+  let near = 0;
   let height = 0;
   let progress = 0;
 
   function build() {
     const width = scene.clientWidth;
     height = scene.clientHeight;
-    const near = Math.max(width * 0.8, height * 0.62);
+    near = Math.max(width * 0.8, height * 0.62);
     radius = near;
-    section.style.setProperty('--near', near);
     // The rings fill the height where the wheel is furthest away.
     const gap = (height / RINGS.length) * 2;
     const size = gap * 1.16;
@@ -59,24 +59,40 @@ export function startWheel(section) {
       const spare = (360 - total) / words.length;
       const squeeze = Math.min(1, 360 / total);
       let angle = 0;
+      const pieces3d = [];
       for (const { text, wide } of pieces) {
         const own = degrees(wide) * squeeze + (text ? 0 : Math.max(0, spare));
         const piece = document.createElement(text ? 'b' : 'i');
         piece.textContent = text;
         const lift = text ? 0 : size * 0.1;
-        piece.style.transform = `translate(-50%, -50%) translateY(${(y + lift).toFixed(1)}px) rotateY(${(-(angle + own / 2)).toFixed(3)}deg) translateZ(${(-far).toFixed(1)}px)${squeeze < 1 && text ? ` scaleX(${squeeze.toFixed(3)})` : ''}`;
+        pieces3d.push({
+          piece,
+          angle: -(angle + own / 2),
+          own,
+          before: `translate(-50%, -50%) perspective(${near.toFixed(1)}px) translateY(${(y + lift).toFixed(1)}px) rotateY(`,
+          after: `deg) translateZ(${(-far).toFixed(1)}px)${squeeze < 1 && text ? ` scaleX(${squeeze.toFixed(3)})` : ''}`,
+        });
         row.append(piece);
         angle += own;
       }
-      return { row, pace };
+      return { row, pace, pieces: pieces3d };
     });
     letters.replaceChildren(...rings.map(({ row }) => row));
     turn();
   }
 
+  // Every letter and card carries its whole transform. Safari flattens nested 3D
+  // layers here, and then draws everything head-on and far too large.
   function turn() {
-    rings.forEach(({ row, pace }, i) => {
-      row.style.transform = `rotateY(${(30 + i * 24 + progress * 300 * pace).toFixed(3)}deg)`;
+    if (!near) return;
+    rings.forEach(({ pace, pieces }, i) => {
+      const turned = 30 + i * 24 + progress * 300 * pace;
+      for (const one of pieces) {
+        const angle = ((((turned + one.angle + 180) % 360) + 360) % 360) - 180;
+        const shown = Math.abs(angle) < 86 + one.own / 2;
+        if (shown !== one.shown) { one.shown = shown; one.piece.style.visibility = shown ? 'visible' : 'hidden'; }
+        if (shown) one.piece.style.transform = `${one.before}${angle.toFixed(3)}${one.after}`;
+      }
     });
     const each = 0.86 / cards.length;
     cards.forEach((card, i) => {
@@ -86,7 +102,7 @@ export function startWheel(section) {
       if (!shown) return;
       const angle = mix(-68, 68, clamp(t, -0.05, 1.05)) * (isRtl() ? -1 : 1);
       const y = LANES[i] * height * 2;
-      card.style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px) rotateY(${angle.toFixed(3)}deg) translateZ(${(-radius * 0.965).toFixed(1)}px)`;
+      card.style.transform = `translate(-50%, -50%) perspective(${near.toFixed(1)}px) translateY(${y.toFixed(1)}px) rotateY(${angle.toFixed(3)}deg) translateZ(${(-radius * 0.965).toFixed(1)}px)`;
     });
   }
 

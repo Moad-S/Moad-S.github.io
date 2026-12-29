@@ -14,6 +14,18 @@ export async function startCough(section) {
   const loudest = bands.map((band) => Math.max(...band) / 99);
 
   const words = section.querySelector('.cough-words');
+  // On a phone the words would leave the drawing no room, so they go above it.
+  const track = section.querySelector('.cough-track');
+  const phone = matchMedia('(max-width: 760px)');
+  const text = [...words.children].slice(0, 2);
+  const head = document.createElement('div');
+  head.className = 'cough-head';
+  function arrange() {
+    if (phone.matches) { head.append(...text); track.before(head); }
+    else { words.prepend(...text); head.remove(); }
+  }
+  arrange();
+  phone.addEventListener('change', arrange);
   let unfold = 0;
   let playhead = -1;
   const inks = inksOf(section);
@@ -81,7 +93,7 @@ export async function startCough(section) {
     }
   }
 
-  onScroll(section, (box) => {
+  onScroll(track, (box) => {
     const room = box.height - innerHeight;
     unfold = reducedMotion.matches ? 1 : clamp(-box.top / room * 1.15 + 0.02);
     draw();

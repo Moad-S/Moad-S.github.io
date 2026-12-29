@@ -29,7 +29,7 @@ A model sees a picture as small squares with one value each. Zellige, the mosaic
 | `js/rail.js` | The menu beside the page, with a strip of tiles that fills up as you read |
 | `js/title.js` | The wall and the name in the opening |
 | `js/field.js`, `js/field-shader.js` | The lines in the opening: a WebGL shader that redraws a clip as lines the pointer can push |
-| `js/room.js` | The courtyard around About |
+| `js/room.js` | The courtyard around About (its walls are left out on phones) |
 | `js/wheel.js`, `js/lens.js` | The words in four languages with the project cards between them, and the drawings on the cards |
 | `js/retina.js` | The retina that grows as you scroll |
 | `js/digits.js` | Drawing pad and the logistic regression |

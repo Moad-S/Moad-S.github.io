@@ -35,6 +35,7 @@ export function startRoom(section) {
   }
 
   function draw() {
+    if (!canvas.clientWidth) return; // phones have no room for the walls
     const { context, width, height } = fitCanvas(canvas);
     const view = canvas.getBoundingClientRect();
     if (view.bottom < 0 || view.top > innerHeight) return;

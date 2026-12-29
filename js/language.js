@@ -49,6 +49,20 @@ const labels = [...document.querySelectorAll('[data-t-label]')].map((element) =>
 const about = document.querySelector('meta[name="description"]');
 const englishAbout = about.content;
 
+/** Keeps a comma or a full stop on the same line as the button before it. */
+function holdMarks(element) {
+  for (const button of element.querySelectorAll('button')) {
+    const after = button.nextSibling;
+    if (after?.nodeType !== Node.TEXT_NODE || !/^[,.،]/.test(after.data)) continue;
+    const held = document.createElement('span');
+    held.className = 'held';
+    button.before(held);
+    held.append(button, after.data[0]);
+    after.data = after.data.slice(1);
+  }
+}
+parts.forEach(({ element }) => holdMarks(element));
+
 function fill({ element, key, children, english }, words) {
   let next = 0;
   element.replaceChildren(...(words?.[key] ?? english).split(IN_BRACES).filter(Boolean).map((part) => {
@@ -57,6 +71,7 @@ function fill({ element, key, children, english }, words) {
     child.textContent = part.slice(1, -1);
     return child;
   }));
+  holdMarks(element);
 }
 
 function speak(name) {

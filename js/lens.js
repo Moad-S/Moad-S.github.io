@@ -105,10 +105,12 @@ const cards = {
   async digits(context, w, h, { inkRgb, groundRgb, markRgb }) {
     const { unit, values } = await load('assets/models/digits.json');
     const cell = w / 5;
-    const small = new OffscreenCanvas(28, 28);
-    const pen = small.getContext('2d');
     context.imageSmoothingEnabled = false;
     for (let n = 0; n < 10; n++) {
+      // A fresh canvas for each digit: Safari draws a reused one as its last picture, ten times.
+      const small = document.createElement('canvas');
+      small.width = small.height = 28;
+      const pen = small.getContext('2d');
       const weights = values.slice(n * 784, n * 784 + 784).map((value) => value * unit);
       const most = weights.map(Math.abs).sort((a, b) => b - a)[12];
       const image = pen.createImageData(28, 28);
@@ -240,10 +242,11 @@ const cards = {
 export async function drawCard(canvas, inks) {
   const width = 640;
   const height = 400;
-  canvas.width = width * 2;
-  canvas.height = height * 2;
+  const sharp = innerWidth < 700 ? 1.5 : 2;
+  canvas.width = width * sharp;
+  canvas.height = height * sharp;
   const context = canvas.getContext('2d');
-  context.scale(2, 2);
+  context.scale(sharp, sharp);
   context.fillStyle = inks.ground;
   context.fillRect(0, 0, width, height);
   context.lineJoin = 'round';

@@ -9,6 +9,7 @@ import { glaze } from './theme.js';
 export function startRail(rail) {
   const links = [...rail.querySelectorAll('a')];
   const sections = links.map((link) => document.querySelector(link.getAttribute('href')));
+  const wheel = document.querySelector('.wheel');
   const opening = document.querySelector('.opening');
   const glazes = pairs();
   const bare = { star: '#34387c', cross: glaze('night') };
@@ -27,13 +28,15 @@ export function startRail(rail) {
     },
   });
 
-  let shown = -1;
+  let shown = null;
   let steps = -1;
   let drawn = null;
   function mark() {
     const middle = innerHeight / 2;
     let now = 0;
     sections.forEach((section, i) => { if (section.getBoundingClientRect().top <= middle) now = i; });
+    // Between the introduction and the first project no item is the right one.
+    if (now === 0 && wheel.getBoundingClientRect().top <= middle) now = -1;
     const inOpening = scrollY < innerHeight * 0.6;
     if (now !== shown) {
       links.forEach((link, i) => (i === now ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));

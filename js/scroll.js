@@ -12,14 +12,21 @@ export const ease = (from, to, x) => {
 
 const tracked = [];
 let queued = false;
+let resized = false;
 
 function measure() {
   queued = false;
-  for (const { element, update } of tracked) {
+  for (const one of tracked) {
+    const { element, update } = one;
     const box = element.getBoundingClientRect();
-    if (box.bottom < -innerHeight || box.top > innerHeight * 2) continue;
-    update(box);
+    // On screen: every time. Close to it: once, to be ready. Further away: not at all.
+    const near = box.bottom > -innerHeight && box.top < innerHeight * 2;
+    const seen = box.bottom > 0 && box.top < innerHeight;
+    const state = seen ? 'seen' : near ? 'near' : 'away';
+    if (seen || (state !== one.state && near) || (near && resized)) update(box);
+    one.state = state;
   }
+  resized = false;
 }
 
 function queue() {
@@ -32,7 +39,7 @@ function queue() {
 export function onScroll(element, update) {
   if (!tracked.length) {
     addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
+    addEventListener('resize', () => { resized = true; queue(); });
   }
   tracked.push({ element, update });
   queue();

@@ -40,7 +40,7 @@ for (const [selector, start] of Object.entries(parts)) {
 }
 
 // Mouse wheels jump. This turns the jumps into a glide; touch stays native.
-if (!reducedMotion.matches) {
+if (!reducedMotion.matches && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const lenis = new Lenis({ anchors: true, lerp: 0.12 });
   const frame = (time) => { lenis.raf(time); requestAnimationFrame(frame); };
   requestAnimationFrame(frame);

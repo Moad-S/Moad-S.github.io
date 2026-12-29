@@ -49,6 +49,7 @@
 .wall-words button:hover::before, .wall-words [aria-pressed="true"]::before { background-size: 100% 100%; }
 .wall-words [data-subject="eyes"] { --glaze: #8fb4ff; } .wall-words [data-subject="digits"] { --glaze: var(--saffron); }
 .wall-words [data-subject="dogs"] { --glaze: var(--rose); } .wall-words [data-subject="coughs"] { --glaze: #7fdcae; }
+.held { white-space: nowrap; }
 .wall-links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 0.9em; font-weight: 700; }
 
 /* About: a courtyard you fall through --------------------------------------- */
@@ -77,9 +78,9 @@
 
 .wheel { height: 720vh; }
 .wheel-stage { position: sticky; top: 0; height: calc(100vh - var(--dock)); overflow: hidden; }
-.wheel-scene { position: absolute; inset: 0; perspective: calc(var(--near) * 1px); }
-.wheel-letters, .wheel-cards, .wheel-row { position: absolute; inset: 0; transform-style: preserve-3d; }
-.wheel-row { pointer-events: none; will-change: transform; }
+.wheel-scene { position: absolute; inset: 0; }
+.wheel-letters, .wheel-cards, .wheel-row { position: absolute; inset: 0; }
+.wheel-row { pointer-events: none; }
 .wheel-row > * { position: absolute; left: 50%; top: 50%; color: var(--ink); white-space: nowrap; font: 600 var(--size)/1 var(--tiles); }
 .wheel-row i { width: calc(var(--size) * 0.36); height: calc(var(--size) * 0.36); background: var(--mark); clip-path: var(--star); }
 .wheel-cards li { position: absolute; left: 50%; top: 50%; width: var(--card); background: none; will-change: transform; }
@@ -166,7 +167,7 @@
 
 /* Cough --------------------------------------------------------------------- */
 
-.cough { height: 280vh; }
+.cough-track { height: 280vh; }
 .cough-stage { position: sticky; top: 0; height: calc(100vh - var(--dock)); height: calc(100svh - var(--dock)); overflow: hidden; }
 .cough-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cough-words { position: relative; display: grid; grid-template-columns: 1fr minmax(18rem, 40%); gap: 20px 40px; padding: clamp(24px, 3.4vw, 56px) var(--edge) 0; }
@@ -219,7 +220,7 @@
 /* Contact: an iris that opens as you arrive ---------------------------------- */
 
 .contact { height: 210vh; }
-.contact-stage { position: sticky; top: 0; height: calc(100vh - var(--dock)); height: calc(100svh - var(--dock)); overflow: hidden; }
+.contact-stage { position: sticky; top: 0; height: calc(100vh - var(--dock)); overflow: hidden; }
 .contact-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .chart { position: absolute; bottom: var(--edge); inset-inline-start: var(--edge); padding: 0.32em 0.36em 0.34em; background: var(--milk); color: var(--night); pointer-events: none; font-size: min(9cqw, 17svh); line-height: 0.8; }
 .chart span { display: block; width: max-content; }
@@ -269,6 +270,14 @@
   .tongues button { flex: none; padding: 0 11px; }
   .tongues button + button { border-block-start: 0; border-inline-start: 3px solid var(--night); }
   .opening { min-height: 540px; }
+  .room-walls { display: none; }
+  .room-shaft { width: 100%; padding-inline: var(--edge); }
+  /* The words go first and the drawing gets the whole screen after them. */
+  .cough-head { padding: 56px var(--edge) 10px; }
+  .cough-head .lead { margin-top: 0.8em; }
+  .cough-track { height: 250vh; }
+  /* Safari's address bar covers the foot of a full-height stage. */
+  .retina-words, .chart { bottom: calc(var(--edge) + 100vh - 100svh); }
   .field-pause { top: 12px; inset-inline-end: 12px; }
   .wall { padding-top: 16vh; row-gap: 20px; }
   .loom ol { grid-template-columns: 1fr; padding: 10px; }
