@@ -1,0 +1,130 @@
+@font-face {
+  font-family: "Handjet";
+  src: url("../assets/fonts/handjet-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Handjet";
+  src: url("../assets/fonts/handjet-arabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Readex Pro";
+  src: url("../assets/fonts/readex-pro-arabic.woff2") format("woff2");
+  font-weight: 160 700;
+  font-display: swap;
+  size-adjust: 96%;
+  unicode-range: U+0600-06FF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../assets/fonts/atkinson-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* The glazes. Every part of the page picks a ground, an ink and a mark. */
+:root {
+  --night: #14163d;
+  --milk: #f5f7f3;
+  --cobalt: #1d3bd8;
+  --sky: #b9d9ff;
+  --saffron: #ffb612;
+  --rose: #ff9f8a;
+  --clay: #f4532f;
+  --emerald: #00694b;
+  --mint: #b4f0cd;
+  --pine: #0a3a2c;
+
+  --ground: var(--milk);
+  --ink: var(--night);
+  --mark: var(--clay);
+
+  --tiles: "Handjet", "Courier New", monospace;
+  --text: "Atkinson Next", "Readex Pro", "Atkinson Hyperlegible", Verdana, sans-serif;
+
+  --rail: 132px; /* the menu beside the page */
+  --strip: 16px; /* the tiles along its edge */
+  --tongues: 106px; /* the languages at its foot */
+  --dock: 0px; /* the menu under the page, on phones */
+  --edge: clamp(20px, 3.6vw, 60px);
+  --u: 10px; /* one step of the stepped edges */
+  --star: polygon(50% 0, 64.65% 14.65%, 85.36% 14.65%, 85.36% 35.36%, 100% 50%, 85.36% 64.65%, 85.36% 85.36%, 64.65% 85.36%, 50% 100%, 35.36% 85.36%, 14.65% 85.36%, 14.65% 64.65%, 0 50%, 14.65% 35.36%, 14.65% 14.65%, 35.36% 14.65%);
+}
+.g-eyes { --ground: var(--cobalt); --ink: var(--milk); --mark: var(--clay); }
+.g-digits { --ground: var(--saffron); --ink: var(--night); --mark: var(--clay); }
+.g-dogs { --ground: var(--rose); --ink: var(--pine); --mark: var(--milk); }
+.g-coughs { --ground: var(--emerald); --ink: var(--mint); --mark: var(--saffron); }
+.g-care { --ground: var(--sky); --ink: var(--night); --mark: var(--saffron); }
+.g-answers { --ground: var(--clay); --ink: var(--night); --mark: var(--milk); }
+.g-stock { --ground: var(--mint); --ink: var(--pine); --mark: var(--clay); }
+.g-night { --ground: var(--night); --ink: var(--milk); --mark: var(--saffron); }
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: var(--cobalt) var(--night); background: var(--night); }
+body { margin: 0; padding-inline-start: var(--rail); background: var(--milk); color: var(--night); font: 400 1.125rem/1.5 var(--text); overflow-x: clip; }
+.page { container-type: inline-size; }
+section, footer, article { position: relative; background: var(--ground); color: var(--ink); }
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+canvas, svg { display: block; }
+
+h1, h2 { font-family: var(--tiles); font-weight: 640; }
+h2 { font-size: clamp(3.6rem, 8.4vw, 9rem); line-height: 0.84; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+p { text-wrap: pretty; }
+/* Arabic letters join, and carry marks above and below the line. */
+:root:lang(ar) { letter-spacing: 0; }
+:root:lang(ar) :is(h1, h2) { letter-spacing: 0; line-height: 1.02; }
+.is-turning body { visibility: hidden; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.lead { font-size: clamp(1.1875rem, 1.45vw, 1.4rem); line-height: 1.45; max-width: 36rem; }
+.lead + .lead { margin-top: 0.8em; }
+.note { font-size: 1rem; line-height: 1.45; }
+.facts { margin-top: 1.1em; font-size: 1.0625rem; }
+
+/* Corners are cut in steps, like the edge of a tiled wall. */
+.cut {
+  --s: var(--u);
+  clip-path: polygon(
+    0 calc(2 * var(--s)), var(--s) calc(2 * var(--s)), var(--s) var(--s), calc(2 * var(--s)) var(--s), calc(2 * var(--s)) 0,
+    calc(100% - 2 * var(--s)) 0, calc(100% - 2 * var(--s)) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(2 * var(--s)), 100% calc(2 * var(--s)),
+    100% calc(100% - 2 * var(--s)), calc(100% - var(--s)) calc(100% - 2 * var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - 2 * var(--s)) calc(100% - var(--s)), calc(100% - 2 * var(--s)) 100%,
+    calc(2 * var(--s)) 100%, calc(2 * var(--s)) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - 2 * var(--s)), 0 calc(100% - 2 * var(--s))
+  );
+}
+.cut:focus-visible { outline-offset: -8px; }
+
+/* Each part of the page climbs over the one before it. */
+.stepped::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 0; right: 0; bottom: calc(100% - 1px);
+  height: calc(4 * var(--u));
+  background: var(--ground);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h2v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E") repeat-x 50% 100% / calc(8 * var(--u)) 100%;
+  pointer-events: none;
+}
+
+button, .button { font: 600 1.0625rem/1 var(--text); color: inherit; cursor: pointer; }
+.button { --s: 5px; display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.6em; border: 0; background: var(--ink); color: var(--ground); text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+.button:hover { background: var(--mark); color: var(--night); }
+
+.skip { position: absolute; inset-inline-start: -999px; z-index: 19; padding: 12px 18px; background: var(--saffron); color: var(--night); }
+.skip:focus { inset-inline-start: 12px; top: 12px; }
+
+@media (max-width: 760px) {
+  :root { --rail: 0px; --dock: 74px; --strip: 12px; --u: 7px; }
+  body { padding-bottom: var(--dock); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

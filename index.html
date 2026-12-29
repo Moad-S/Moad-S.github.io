@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moad Sati, AI engineer</title>
+<meta name="claude:search" content="Personal website and portfolio of Moad Sati, an AI engineer in Madrid. Tiled like Moroccan zellige, in six glazes. An eye, digits, a dog and a cough are redrawn live as moving lines, project cards pass through words in Arabic, English, French and Spanish, the whole page reads in English, French or Arabic, and visitors can draw a digit or upload a dog photo and run models Moad trained. Also covers work experience, degrees, skills and contact.">
+<meta name="description" content="AI engineer in Madrid. My models look at eyes, digits and dogs, and listen to coughs. Draw a digit or bring a photo of a dog and run the models yourself.">
+<meta name="theme-color" content="#14163d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cpath fill='%231d3bd8' d='M-16-16h32v32h-32z'/%3E%3Cpath fill='%23ffb612' d='M-10.6-10.6h21.2v21.2h-21.2zM0-15L15 0 0 15-15 0z'/%3E%3Ccircle r='5' fill='%2314163d'/%3E%3C/svg%3E">
+<script>
+// Someone who chose French or Arabic last time should not see English first.
+try {
+  const asked = new URLSearchParams(location.search).get('lang') ?? localStorage.getItem('language');
+  if (asked === 'fr' || asked === 'ar') {
+    document.documentElement.classList.add('is-turning');
+    setTimeout(() => document.documentElement.classList.remove('is-turning'), 2500);
+  }
+} catch { /* English, then. */ }
+</script>
+<link rel="preload" href="assets/fonts/handjet-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/sections.css">
+</head>
+<body>
+<a class="skip" href="#digits" data-t="skip">Skip to the models</a>
+
+<nav class="rail" aria-label="Menu" data-t-label="label.menu">
+  <canvas aria-hidden="true"></canvas>
+  <a class="cut g-home" href="#top"><i><b>MS</b></i><span data-t="menu.start">Start</span></a>
+  <a class="cut g-eyes" href="#retina" data-subject="eyes"><i><svg viewBox="0 0 11 9" aria-hidden="true"><path d="M3 0h5v1h-5zM2 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM4 2h3v1h-3zM9 2h1v1h-1zM0 3h1v3h-1zM3 3h5v1h-5zM10 3h1v3h-1zM3 4h2v1h-2zM6 4h2v1h-2zM3 5h5v1h-5zM1 6h1v1h-1zM4 6h3v1h-3zM9 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM3 8h5v1h-5z"/></svg></i><span data-t="menu.eyes">Eyes</span></a>
+  <a class="cut g-digits" href="#digits" data-subject="digits"><i class="is-number"><b>7</b></i><span data-t="menu.digits">Digits</span></a>
+  <a class="cut g-dogs" href="#dogs" data-subject="dogs"><i><svg viewBox="0 0 11 10" aria-hidden="true"><path d="M0 0h2v1h-2zM9 0h2v1h-2zM0 1h3v1h-3zM8 1h3v1h-3zM0 2h11v1h-11zM1 3h9v1h-9zM1 4h2v1h-2zM4 4h3v1h-3zM8 4h2v1h-2zM1 5h9v1h-9zM1 6h3v1h-3zM7 6h3v1h-3zM2 7h3v1h-3zM6 7h3v1h-3zM3 8h5v1h-5zM4 9h3v1h-3z"/></svg></i><span data-t="menu.dogs">Dogs</span></a>
+  <a class="cut g-coughs" href="#cough" data-subject="coughs"><i><svg viewBox="0 0 11 9" aria-hidden="true"><path d="M5 0h1v9h-1zM9 1h1v7h-1zM3 2h1v5h-1zM1 3h1v3h-1zM7 3h1v3h-1zM0 4h1v1h-1zM10 4h1v1h-1z"/></svg></i><span data-t="menu.coughs">Coughs</span></a>
+  <a class="cut g-care" href="#care-ai"><i><svg viewBox="0 0 11 9" aria-hidden="true"><path d="M1 0h9v1h-9zM0 1h11v1h-11zM0 2h2v2h-2zM3 2h2v2h-2zM6 2h2v2h-2zM9 2h2v2h-2zM0 4h11v1h-11zM1 5h9v1h-9zM2 6h3v1h-3zM2 7h2v1h-2zM2 8h1v1h-1z"/></svg></i><span>Care-AI</span></a>
+  <a class="cut g-stock" href="#jobs"><i><svg viewBox="0 0 11 9" aria-hidden="true"><path d="M0 0h11v1h-11zM0 1h1v7h-1zM10 1h1v7h-1zM4 1h3v2h-3zM4 3h1v1h-1zM6 3h1v1h-1zM3 6h5v1h-5zM0 8h11v1h-11z"/></svg></i><span data-t="menu.work">Work</span></a>
+  <a class="cut g-contact" href="#contact"><i><svg viewBox="0 0 11 9" aria-hidden="true"><path d="M0 0h11v1h-11zM0 1h2v1h-2zM9 1h2v1h-2zM0 2h1v6h-1zM10 2h1v6h-1zM2 2h1v1h-1zM8 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM0 8h11v1h-11z"/></svg></i><span data-t="menu.email">Email</span></a>
+</nav>
+<div class="tongues" role="group" aria-label="Language" data-t-label="label.language">
+  <button type="button" data-speak="en" lang="en" aria-pressed="true">English</button>
+  <button type="button" data-speak="fr" lang="fr" aria-pressed="false">Français</button>
+  <button type="button" data-speak="ar" lang="ar" aria-pressed="false">العربية</button>
+</div>
+<div class="page">
+<section class="opening g-eyes" id="top" aria-label="Introduction" data-t-label="label.opening">
+  <div class="field" id="field"><canvas aria-hidden="true"></canvas></div>
+  <button type="button" class="field-pause cut" id="field-pause">Pause</button>
+  <div class="wall" id="wall">
+    <canvas aria-hidden="true"></canvas>
+    <h1 aria-label="Moad Sati, AI engineer" data-t-label="label.name"><span aria-hidden="true">Moad Sati</span><span class="is-role" aria-hidden="true" data-t="role">AI engineer</span></h1>
+    <div class="wall-words">
+      <p class="lead" data-t="opening.words">My models look at <button type="button" data-subject="eyes">eyes</button>, <button type="button" data-subject="digits">digits</button> and <button type="button" data-subject="dogs">dogs</button>, and listen to <button type="button" data-subject="coughs">coughs</button>.</p>
+      <p class="wall-links"><a href="#contact" data-t="write">Write to me</a> <a href="https://github.com/Moad-S">GitHub</a> <a href="https://www.linkedin.com/in/moad-sati/">LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="room" id="about">
+  <canvas class="room-walls" aria-hidden="true"></canvas>
+  <div class="room-shaft">
+    <h2 data-t="about.title">Casablanca, London, Madrid</h2>
+    <div class="room-words">
+      <p class="lead" data-t="about.work">In 2022 I trained a model to read handwritten digits and another to name the breed of a dog. Now I work closer to people: eyes, coughs, and the questions a doctor asks first.</p>
+      <p class="lead" data-t="about.zellige">A model sees a picture as small squares, each with one value. In Morocco, where I had my first internship, walls are made of small cut tiles. That tiling is called zellige, and it is what this site is built from.</p>
+    </div>
+    <div class="loom"><canvas aria-hidden="true"></canvas><ol>
+      <li class="in-london long"><p class="when" data-t="bsc.when">2020–2023, London</p><h3 data-t="bsc.title">BSc Computer Science (Artificial Intelligence)</h3><p data-t="bsc.words">Royal Holloway, University of London. For a personal project I trained a GAN to draw dogs that don’t exist.</p></li>
+      <li class="in-casablanca first"><p class="when" data-t="leyton.when">Summer 2022, Casablanca</p><h3 data-t="leyton.title"><a href="#jobs">AI intern, Leyton</a></h3><p data-t="leyton.words">Language models that write reports.</p></li>
+      <li class="in-london" style="--row:1"><p class="when" data-t="stock.when">Summer 2023, London</p><h3 data-t="stock.role"><a href="#stock">Machine learning intern, AI Solutions UK</a></h3><p data-t="stock.words">Cameras that count stock.</p></li>
+      <li class="in-london" style="--row:2"><p class="when" data-t="pre.when">2024, London</p><h3 data-t="pre.title">Pre-Master’s programme</h3><p data-t="pre.words">OnCampus London. AI research methods and dissertation skills.</p></li>
+      <li class="in-london" style="--row:3"><p class="when" data-t="msc.when">2024–2025, London</p><h3 data-t="msc.title">MSc Artificial Intelligence</h3><p data-t="msc.words">Royal Holloway, University of London. Deep learning and autonomous systems. Grade 2:1, with a dissertation on hearing COVID-19 in coughs.</p></li>
+      <li class="in-madrid" style="--row:4"><p class="when" data-t="mim.when">2026–2027, Madrid</p><h3 data-t="mim.title">Master’s in Management, IE Business School</h3><p data-t="mim.words">Until April 2027. GPA 3.77 out of 4 so far, honours in nine courses, and a top five place in the first term.</p></li>
+      <li class="in-madrid" style="--row:5"><p class="when" data-t="hack.when">May 2026, Madrid</p><h3><bdi>IE VentureMind AI Hackathon</bdi></h3><p data-t="hack.words">Two days with predictive tools and market data to write a strategy brief.</p></li>
+    </ol></div>
+    <dl class="more">
+      <div><dt data-t="more.languages">Languages</dt><dd data-t="more.languages.words">Arabic, English, French, some Spanish</dd></div>
+      <div><dt data-t="more.volunteering">Volunteering</dt><dd data-t="more.volunteering.words">At Casablanca Coders I taught young people from underprivileged backgrounds the basics of code.</dd></div>
+      <div><dt data-t="more.models">Models</dt><dd data-t="more.models.words">CNNs, GANs, transfer learning, YOLOv5, ResNet, language models, prompt evaluation, hyperparameter tuning, experiment tracking</dd></div>
+      <div><dt data-t="more.code">Code</dt><dd data-t="more.code.words">Python with PyTorch, TensorFlow, NumPy and Pandas. SQL, Java, C, Flutter, Linux, Git, AWS, basic Docker</dd></div>
+      <div><dt data-t="more.data">Data</dt><dd data-t="more.data.words">Tableau, Jupyter, Excel, preprocessing, visualisation</dd></div>
+      <div><dt data-t="more.certificates">Certificates</dt><dd><bdi>Machine Learning Specialization (Andrew Ng), TensorFlow for AI (DeepLearning.AI), AWS Cloud Practitioner, Ethical AI (CISI)</bdi></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wheel g-night stepped" id="work" aria-label="Projects" data-t-label="label.projects">
+  <div class="wheel-stage">
+    <div class="wheel-scene">
+      <div class="wheel-letters" aria-hidden="true"></div>
+      <ul class="wheel-cards">
+        <li class="g-eyes"><a class="cut" href="#retina"><canvas data-art="vessels"></canvas><span data-t="card.eyes">Diabetic retinopathy</span><em>ResNet</em></a></li>
+        <li class="g-digits"><a class="cut" href="#digits"><canvas data-art="digits"></canvas><span data-t="card.digits">Handwritten digits</span><em data-t="card.digits.how">Logistic regression</em></a></li>
+        <li class="g-dogs"><a class="cut" href="#dogs"><canvas data-art="dog"></canvas><span data-t="card.dogs">Dog detector</span><em>YOLOv5</em></a></li>
+        <li class="g-coughs"><a class="cut" href="#cough"><canvas data-art="ridges"></canvas><span data-t="card.coughs">COVID-19 in coughs</span><em data-t="card.coughs.how">Dissertation</em></a></li>
+        <li class="g-care"><a class="cut" href="#care-ai"><canvas data-art="chat"></canvas><span>Care-AI</span><em data-t="card.care.how">Language model</em></a></li>
+        <li class="g-answers"><a class="cut" href="#jobs"><canvas data-art="rings"></canvas><span data-t="card.answers">From 71 to 88 right</span><em>Leyton</em></a></li>
+        <li class="g-stock"><a class="cut" href="#stock"><canvas data-art="boxes"></canvas><span data-t="stock.title">Counting stock by camera</span><em>AI Solutions UK</em></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="retina g-eyes stepped" id="retina">
+  <div class="retina-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="retina-words cut">
+      <h2 data-t="eyes.title">Finding eye disease early</h2>
+      <p data-t="eyes.words">Diabetes can damage the small vessels at the back of the eye before a person notices any change. I trained a ResNet on about 3,600 retinal images to recognise the signs.</p>
+    </div>
+    <div class="retina-words is-second cut">
+      <p class="giant">82%</p>
+      <p data-t="eyes.result">of the validation images right, in early experiments. It is a study project, not a medical tool.</p>
+      <p class="note" data-t="eyes.note">This eye belongs to nobody. A small program grew its vessels.</p>
+    </div>
+  </div>
+</section>
+
+<section class="digits g-digits stepped" id="digits">
+  <div class="split-head">
+    <h2 data-t="digits.title">Draw a number</h2>
+    <div>
+      <p class="lead" data-t="digits.words">It learned from 60,000 handwritten digits. On 10,000 it had never seen, it got 9,255 right.</p>
+      <p class="facts" data-t="digits.facts">Logistic regression, 2022. It runs in your browser. <a href="https://github.com/Moad-S/logistic-regression-MNIST">Code on GitHub</a></p>
+    </div>
+  </div>
+  <div class="digits-desk">
+    <figure>
+      <div class="pad cut">
+        <canvas id="pad" width="560" height="560" aria-label="Drawing area. Draw one digit from 0 to 9." data-t-label="label.pad"></canvas>
+        <button type="button" id="pad-clear" data-t="digits.clear">Clear</button>
+      </div>
+      <figcaption data-t="digits.here">Draw here.</figcaption>
+    </figure>
+    <figure>
+      <div class="evidence cut"><canvas id="evidence" role="img" aria-label="The drawing as the model sees it, as a wall of tiles" data-t-label="label.evidence"></canvas></div>
+      <figcaption data-t="digits.used">What the model used. <span class="for">Stars</span> argued for its answer, <span class="against">diamonds</span> against it.</figcaption>
+    </figure>
+    <div class="reading" aria-live="polite">
+      <output id="reading-digit" for="pad"></output>
+      <p id="reading-note"></p>
+    </div>
+  </div>
+  <ol id="templates"></ol>
+  <p class="templates-note" data-t="digits.note">These ten pictures are the whole model. Each one shows where it wants ink, and where it doesn’t, for one digit.</p>
+</section>
+
+<section class="dogs g-dogs stepped" id="dogs">
+  <div class="dogs-desk">
+    <figure class="dog-photo cut">
+      <svg id="dog-view" role="img" aria-labelledby="dog-breed"></svg>
+      <figcaption id="dog-source"></figcaption>
+    </figure>
+    <div class="dog-words">
+      <div class="dog-head">
+        <h2 data-t="dogs.title">Name that dog</h2>
+        <p class="lead" data-t="dogs.words">It finds a dog in a photo and picks its breed out of 120. The thin boxes are the places it considered.</p>
+        <p class="facts" data-t="dogs.facts">YOLOv5, August 2022. It runs in your browser. <a href="https://github.com/Moad-S/Dog-Specie-GUI-Detector">Code on GitHub</a></p>
+      </div>
+      <div class="dog-answer cut" aria-live="polite">
+        <p id="dog-breed"></p>
+        <ol id="dog-guesses"></ol>
+      </div>
+      <div class="dog-choices" id="dog-choices" role="group" aria-label="Choose a photo" data-t-label="label.photo"></div>
+      <div class="dog-upload">
+        <label class="button cut" for="dog-file" data-t="dogs.upload">Use your own photo</label>
+        <input type="file" id="dog-file" accept="image/*">
+        <p class="note" id="dog-status">Runs on your device. The first photo loads the model (15 MB). Your picture is not uploaded.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cough g-coughs stepped" id="cough">
+  <div class="cough-stage">
+    <canvas id="cough-view" role="img" aria-label="A cough drawn first as a sound wave, then as rows of pitch over time" data-t-label="label.cough"></canvas>
+    <div class="cough-words">
+      <h2 data-t="coughs.title">What a cough looks like</h2>
+      <div>
+        <p class="lead" data-t="coughs.words">For my Master’s dissertation I built a deep learning pipeline that looks for COVID-19 in recordings of coughs. It cleans the sound, turns it into features a network can read, and classifies it.</p>
+        <p class="lead" data-t="coughs.how">Keep scrolling to see one such feature: every row is a pitch, low notes in front, and height is loudness.</p>
+      </div>
+      <p class="cough-play"><button type="button" class="button cut" id="cough-play">Play this cough</button> <span class="note" data-t="coughs.note">A generated sample, not a recording from the study.</span></p>
+      <audio id="cough-sound" src="assets/data/cough.mp3" preload="none"></audio>
+    </div>
+  </div>
+</section>
+
+<section class="intake g-care stepped" id="care-ai">
+  <div class="split-head">
+    <h2 data-t="care.title">The questions before the doctor’s questions</h2>
+    <div>
+      <p class="lead" data-t="care.words">Care-AI is an app I’m building. A patient chats with an assistant before the appointment. The doctor opens the visit with the history already written down.</p>
+      <p class="lead" data-t="care.unasked">If something was never asked, the record says so. “Not asked” and “nothing to report” are different answers.</p>
+      <p class="facts" data-t="care.facts">In progress, in English, Spanish and French. <a href="https://github.com/Moad-S/Assisted-Consultation">Code on GitHub</a></p>
+    </div>
+  </div>
+  <div class="intake-demo">
+    <div class="intake-side">
+      <div class="intake-languages" role="group" aria-label="Language of the example" data-t-label="label.example">
+        <button type="button" class="button cut" data-language="en" aria-pressed="true">English</button>
+        <button type="button" class="button cut" data-language="es" aria-pressed="false" lang="es">Español</button>
+        <button type="button" class="button cut" data-language="fr" aria-pressed="false" lang="fr">Français</button>
+      </div>
+      <ol class="intake-chat" id="intake-chat" dir="ltr"></ol>
+      <p class="note" data-t="care.note">An example conversation with an invented patient.</p>
+    </div>
+    <dl class="intake-record cut" id="intake-record" dir="ltr"></dl>
+  </div>
+</section>
+
+<div class="jobs">
+  <article class="job g-answers stepped" id="jobs">
+    <div class="job-words">
+      <h2 data-t="leyton.headline">From 71 right answers to 88</h2>
+      <p class="job-place" data-t="leyton.place">Leyton, Casablanca. AI intern, summer 2022</p>
+      <p data-t="leyton.what">The language model behind the team’s reports got 71 answers in 100 right. I built a way to score its prompts, then rewrote and tested them until it got 88.</p>
+      <p data-t="leyton.result">The finished pipeline read more than 1,200 inputs and saved a team of five over six hours of report writing a week.</p>
+    </div>
+    <figure class="rings">
+      <strong id="rings-count">71</strong>
+      <div id="rings" role="img" aria-label="One hundred rings. 71 open to the right at first, then 88." data-t-label="label.rings"></div>
+      <figcaption data-t="leyton.rings">On an eye test, you say which way the ring opens. Here, right is right.</figcaption>
+    </figure>
+  </article>
+  <article class="job g-stock stepped" id="stock">
+    <div class="job-words">
+      <h2 data-t="stock.title">Counting stock by camera</h2>
+      <p class="job-place" data-t="stock.place">AI Solutions UK, London. Machine learning intern, summer 2023</p>
+      <p data-t="stock.what">I fine-tuned YOLOv5 to spot when the stock on the shelf and the stock on paper disagree, and connected it to the logistics systems of two business units.</p>
+      <p data-t="stock.result">Errors in the manual inventory fell by 15%.</p>
+    </div>
+    <figure class="stock">
+      <div class="stock-row"><span data-t="stock.before">Before</span><div data-boxes="10"></div></div>
+      <div class="stock-row"><span data-t="stock.after">With the camera</span><div data-boxes="15"></div></div>
+      <figcaption data-t="stock.speed">Tracking ran 1.5 times as fast: 15 items in the time it took to do 10.</figcaption>
+    </figure>
+  </article>
+</div>
+
+<section class="contact g-night stepped" id="contact">
+  <div class="contact-stage">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="chart cut" aria-label="See a role that fits me?" data-t-label="label.contact">
+      <span aria-hidden="true" data-t="contact.first">See a role</span>
+      <span aria-hidden="true" data-t="contact.second">that fits me?</span>
+    </h2>
+    <a class="pupil-link" href="mailto:saatimoad@yahoo.fr"><span data-t="contact.button">Write
+to me</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot g-night">
+  <p><a id="email" dir="ltr" href="mailto:saatimoad@yahoo.fr">saatimoad@yahoo.fr</a></p>
+  <p><button type="button" id="copy-email">Copy my email</button></p>
+  <p><a href="https://www.linkedin.com/in/moad-sati/">LinkedIn</a></p>
+  <p><a href="https://github.com/Moad-S">GitHub</a></p>
+  <p class="note" data-t="foot.note">The eye, the dog and the cough in the lines are generated video.</p>
+  <canvas class="foot-tiles" aria-hidden="true"></canvas>
+</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="dog-glaze" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.04 0.36 1 1"/><feFuncG type="table" tableValues="0.18 0.27 0.62 0.97"/><feFuncB type="table" tableValues="0.14 0.25 0.54 0.95"/></feComponentTransfer></filter></svg>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

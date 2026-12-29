@@ -1,0 +1,32 @@
+// The words that scripts write in English. The rest of the English is in index.html.
+
+export default {
+  live: {
+    pause: 'Pause',
+    play: 'Play',
+    title: 'Moad Sati, AI engineer',
+    digitsStart: 'Draw in the square to start.',
+    digitsSure: (share) => `${share}% sure.`,
+    digitsSecond: (share, second) => `${share}% sure. Its second guess is ${second}.`,
+    digitsWeights: (digit) => `Weights for ${digit}`,
+    dogsReady: 'Runs on your device. The first photo loads the model (15 MB). Your picture is not uploaded.',
+    dogsTest: 'The test photo from my repository.',
+    dogsGenerated: 'A generated photo. The model’s answer is real.',
+    dogsYours: 'Your photo.',
+    dogsNone: 'No dog found',
+    dogsMany: (count, names) => `${count} dogs: ${names.join(', ')}`,
+    dogsLooking: 'Looking…',
+    dogsLoading: (share) => `Loading the model: ${share}%`,
+    dogsRunning: 'Running the model',
+    dogsDone: (seconds) => `Done in ${seconds} seconds, on your device.`,
+    dogsFailed: 'That didn’t work',
+    dogsFailedWhy: 'The model could not run in this browser. The four sample photos still work.',
+    dogsUnreadable: 'This file could not be opened as a picture. Try a JPG or PNG.',
+    coughPlay: 'Play this cough',
+    coughStop: 'Stop',
+    coughBlocked: 'Sound is blocked here',
+    emailCopy: 'Copy my email',
+    emailCopied: 'Copied',
+    emailSelected: 'Selected, now copy it',
+  },
+};
